@@ -1,0 +1,52 @@
+{
+  "schema": "relational-ops.v1.1",
+  "version": "1.1.0",
+  "authority": "config",
+  "note": "Three-verb closure aligned to GML verb vocabulary. (is_a, as_is, a_b) maps one-to-one onto the three active phase wells (@Pop, @Sek, @Yax). a_b carries gml_verb '@related_to' — the SAB transition edge verb resolves through this entry. @Wo, @Chen, @Xul are SAB-local phase extensions declared in sab-v1.gml; they extend, not replace, this three-phase set. Migration from v1 is lossless: produces and resolves_to collapse to as_is; part_of and located_in collapse to a_b.",
+  "verbs": {
+    "is_a": {
+      "arity": 2,
+      "phase": "@Pop",
+      "phase_prior": { "@Pop": 0.7, "@Yax": 0.2, "@Sek": 0.1 },
+      "embedding_slot": "taxonomic",
+      "rank_weight": 1.0,
+      "description": "Taxonomic membership. Subject belongs to a class or kind. The @Pop (identity) well holds classification and population edges. Example: Enceladus is_a moon."
+    },
+    "as_is": {
+      "arity": 2,
+      "phase": "@Sek",
+      "phase_prior": { "@Pop": 0.1, "@Yax": 0.2, "@Sek": 0.7 },
+      "embedding_slot": "state",
+      "rank_weight": 1.0,
+      "description": "Current state or transform outcome. Subject is in, or becomes, the stated form. Absorbs v1 produces and resolves_to. The @Sek (transformation) well holds all production and resolution edges.",
+      "v1_absorbed": ["resolves_to", "produces"]
+    },
+    "a_b": {
+      "arity": 2,
+      "phase": "@Yax",
+      "phase_prior": { "@Pop": 0.2, "@Yax": 0.6, "@Sek": 0.2 },
+      "embedding_slot": "associative",
+      "rank_weight": 0.9,
+      "gml_verb": "@related_to",
+      "description": "Generic associative / structural clarifier. Subject and object are structurally related in a way that is neither purely taxonomic (@Pop) nor purely transformative (@Sek). a_b is the clarifier verb aligned with GML @related_to. SAB transition edges use @related_to and resolve here. Narrows to part_of / located_in / produces / resolves_to at the annotation layer when precision is needed.",
+      "narrowing_comment": "a_b narrows to: part_of (Enceladus a_b Saturn_system), located_in (Enceladus a_b Saturn_orbit), produces (s.trim() a_b trimmed_string), resolves_to (return_s a_b return_s_trim). Narrowings are stored in edge metadata.sub_type — they do not change verb or phase routing.",
+      "v1_absorbed": ["part_of", "located_in"]
+    }
+  },
+  "phase_index": {
+    "@Pop": "identity / population / classification — is_a",
+    "@Yax": "structural / intermediate / holding — a_b (@related_to)",
+    "@Sek": "transformation / accumulation / production — as_is"
+  },
+  "sab_phase_extensions": {
+    "@Wo":   "fold.represent — SAB-local, between @Pop and @Yax",
+    "@Chen": "fold.evaluate  — SAB-local, between @Sek and @Xul",
+    "@Xul":  "fold.consolidate — SAB-local, between @Chen and @Pop (wrap)"
+  },
+  "gpu_binding": {
+    "edge_weight_matrix": "runtime.tensor.edge_weights",
+    "query_embedding":    "runtime.tensor.states[query_node_id]",
+    "output_phase":       "runtime.tensor.biases[resolved_phase_id]",
+    "note": "Bot-namespace only. Model's KV cache and weights are never referenced here."
+  }
+}

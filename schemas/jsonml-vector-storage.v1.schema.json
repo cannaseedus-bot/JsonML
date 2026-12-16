@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract://jsonml/vector-storage/v1",
+  "title": "JsonML Vector Storage Contract v1",
+  "description": "JsonML-facing projection of the GML vector-storage contract. Storage is data-only until an explicit host admission.",
+  "type": "object",
+  "required": ["schema", "uri", "scope", "dimensions", "lanes", "record", "authority", "provenance"],
+  "properties": {
+    "schema": {"const": "jsonml.vector-storage.v1"},
+    "uri": {"type": "string", "pattern": "^(vector|store|memory|tile)://[^\\s]+$"},
+    "scope": {"enum": ["user", "session", "persistent", "cheatsheet", "tile", "shared"]},
+    "dimensions": {"type": "integer", "const": 256},
+    "lanes": {"type": "array", "const": ["pattern", "category", "template"]},
+    "record": {
+      "type": "object",
+      "required": ["key", "values", "source_uri", "source_digest", "revision"],
+      "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "values": {"type": "array", "items": {"type": "number"}, "minItems": 768, "maxItems": 768},
+        "source_uri": {"type": "string", "minLength": 1},
+        "source_digest": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "authority": {"enum": ["DATA_ONLY", "SEMANTIC_CANDIDATE", "ADMITTED"]},
+    "provenance": {"type": "string", "minLength": 1},
+    "operation": {"enum": ["encode", "normalize", "search", "match", "rank", "resolve", "stage", "verify", "commit"]},
+    "learning": {"enum": ["none", "verified_delta"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"operation": {"const": "commit"}}}, "then": {"properties": {"authority": {"const": "ADMITTED"}}}}
+  ],
+  "additionalProperties": false
+}

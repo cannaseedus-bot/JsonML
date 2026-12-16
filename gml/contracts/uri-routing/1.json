@@ -1,0 +1,6 @@
+{
+  "id": "schema://uri/routing/1",
+  "schemes": ["micronaut", "aiml", "vector", "store", "tool", "schema"],
+  "resolution": ["registry.resolve", "binding.validate", "capability.authorize", "receipt.emit"],
+  "default_host": "127.0.0.1"
+}

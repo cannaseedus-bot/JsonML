@@ -1,0 +1,12 @@
+{
+  "id": "schema://gpu-sparse-graph/1",
+  "engine": "scxq2-gpu-v4",
+  "representation": {"layout":"target_indexed", "offsets":"u32", "sources":"u32", "weights":"f16", "state":"f32"},
+  "buffers": {"offsets":"t0", "sources":"t1", "weights":"t2", "state_current":"t3", "state_next":"u0", "active_mask":"u1"},
+  "constants": ["node_count", "edge_count", "threshold", "decay"],
+  "dispatch": {"method":"direct", "threads":[64,1,1], "indirect_dispatch":false},
+  "iteration": {"ping_pong":true, "maximum_steps":16, "intermediate_readback":false},
+  "activation": {"function":"relu", "threshold":0.001, "decay":1.0},
+  "authority":"bounded_compute", "topology_mutation":false,
+  "backend_status":"unverified"
+}
