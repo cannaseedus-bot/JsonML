@@ -1,0 +1,93 @@
+{
+  "schema": "jsonl-semantic-engine.v1",
+  "version": "1.0.0",
+  "authority": "config",
+  "memory_system": {
+    "substrate": "infinite",
+    "grammar": [
+      {
+        "pattern": "gives away (\\d+)",
+        "operation": "subtract",
+        "semantic_fold": "ownership.transfer.out"
+      },
+      {
+        "pattern": "buys (\\d+)",
+        "operation": "add",
+        "semantic_fold": "ownership.transfer.in"
+      },
+      {
+        "pattern": "has (\\d+).*?sells (\\d+).*?buys (\\d+)",
+        "operation": "chain",
+        "semantic_fold": "temporal.sequence"
+      }
+    ]
+  },
+  "execution_lanes": [
+    {
+      "id": "0x45",
+      "type": "jsonl_grammar",
+      "pipeline": [
+        "PATTERN_MATCH",
+        "SEMANTIC_FOLD",
+        "OPERATION_DISPATCH"
+      ],
+      "authority": "host_authorized"
+    }
+  ],
+  "micronaut": {
+    "id": "jsonl_semantic_engine",
+    "fold": {
+      "domain": "nlp/math/grammar"
+    },
+    "horizontal_folds": [
+      "pattern_extraction",
+      "semantic_fold_binding",
+      "multi_step_chain"
+    ],
+    "kuhul_program": [
+      {
+        "phase": "Pop",
+        "action": "word_problem"
+      },
+      {
+        "phase": "Wo",
+        "action": "semantic_intent"
+      },
+      {
+        "phase": "Yax",
+        "actions": [
+          "pattern_match",
+          "extract_quantities"
+        ]
+      },
+      {
+        "phase": "Sek",
+        "actions": [
+          "apply_operation",
+          "chain_resolution"
+        ]
+      },
+      {
+        "phase": "Chen",
+        "action": "render_result"
+      },
+      {
+        "phase": "Xul",
+        "action": "close_cycle"
+      }
+    ],
+    "transition_gate": "xcfe_legal",
+    "dispatch_authority": "host_authorized"
+  },
+  "compatibility": {
+    "sab_phases": [
+      "Pop",
+      "Wo",
+      "Yax",
+      "Sek",
+      "Chen",
+      "Xul"
+    ],
+    "normalized_from": "Ch'en"
+  }
+}
