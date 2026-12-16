@@ -1,0 +1,72 @@
+{
+  "schema": "relational-ops.v2",
+  "version": "2.0.0",
+  "authority": "config",
+  "verbs": {
+    "is_a": {
+      "arity": 2,
+      "phase": "@Pop",
+      "embedding_slot": "taxonomic",
+      "rank_weight": 1.0,
+      "phase_prior": {
+        "@Pop": 0.7,
+        "@Yax": 0.2,
+        "@Sek": 0.1
+      }
+    },
+    "as_is": {
+      "arity": 2,
+      "phase": "@Sek",
+      "embedding_slot": "state",
+      "rank_weight": 1.0,
+      "phase_prior": {
+        "@Pop": 0.1,
+        "@Yax": 0.2,
+        "@Sek": 0.7
+      },
+      "v1_absorbed": [
+        "produces",
+        "resolves_to"
+      ]
+    },
+    "a_b": {
+      "arity": 2,
+      "phase": "@Yax",
+      "embedding_slot": "associative",
+      "rank_weight": 0.9,
+      "gml_verb": "@related_to",
+      "phase_prior": {
+        "@Pop": 0.2,
+        "@Yax": 0.6,
+        "@Sek": 0.2
+      },
+      "v1_absorbed": [
+        "part_of",
+        "located_in"
+      ]
+    }
+  },
+  "phase_index": {
+    "@Pop": "identity, population, classification — is_a",
+    "@Yax": "structural, intermediate, holding — a_b",
+    "@Sek": "transformation, accumulation, production — as_is"
+  },
+  "sab_phase_extensions": {
+    "@Wo": "fold.represent",
+    "@Chen": "fold.evaluate",
+    "@Xul": "fold.consolidate"
+  },
+  "compatibility": {
+    "gml_edge_verb": "@related_to",
+    "gml_edge_target": "a_b",
+    "phase_vocabulary": [
+      "@Pop",
+      "@Sek",
+      "@Yax"
+    ],
+    "migration_from": [
+      "relational-ops.v1",
+      "relational-ops.v1.1"
+    ]
+  }
+}

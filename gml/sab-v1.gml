@@ -1,5 +1,5 @@
 graph [
-    comment "Semantic Algebraic Brain — cognitive fold topology. Nodes are folds, edges are XCFE-legal transitions. Phase is the fold's position on the unit circle (radians / pi). Aligned to relational-ops.v1.1 phase vocabulary."
+    comment "Semantic Algebraic Brain — cognitive fold topology. Nodes are folds, edges are XCFE-legal transitions. Phase is the fold's position on the unit circle (radians / pi). Aligned to relational-ops.v2 phase vocabulary."
     directed 1
     id 100
     label "SAB"
