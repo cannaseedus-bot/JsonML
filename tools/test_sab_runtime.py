@@ -47,6 +47,10 @@ def main():
         ops = json.loads(RELATIONAL_OPS_PATH.read_text(encoding="utf-8"))
         resolved = next((name for name, value in ops.get("verbs", {}).items() if value.get("gml_verb") == "@related_to"), None)
         if resolved != "a_b": failures.append(f"@related_to resolves to {resolved!r}, expected 'a_b'")
+        extensions = ops.get("sab_phase_extensions", {})
+        for label in ("Wo", "Chen", "Xul"):
+            if "@" + label not in extensions:
+                failures.append(f"SAB phase extension @{label} is not declared in relational-ops.v2")
     if failures:
         print("FAIL: SAB runtime test")
         for failure in failures: print(f"  - {failure}")
