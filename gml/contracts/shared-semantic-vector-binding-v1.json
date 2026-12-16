@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract://vector/shared-semantic-binding/v1",
+  "title": "Shared Semantic Vector Binding Contract v1",
+  "authority": "semantic_candidate_only",
+  "role": "score_and_rank_candidates",
+  "route": "vector://shared",
+  "host": "runtime://kuhul-daemon",
+  "encoder": {
+    "identity": "required",
+    "revision": "required",
+    "dimensions": "required",
+    "normalization_contract": "required"
+  },
+  "row": {
+    "corpus_identity": "required",
+    "stable_row_id": "required",
+    "corpus_revision": "required",
+    "field": ["pattern", "category", "template"]
+  },
+  "canonical_binding": {
+    "key": "resolved_after_ranking",
+    "entity_type": "registered_only",
+    "source_reference": "required",
+    "source_digest": "required"
+  },
+  "authority_state": {
+    "state": "SEMANTIC_CANDIDATE",
+    "executable": false,
+    "implicit_commit": false,
+    "implicit_admission": false
+  },
+  "scoring": {
+    "encoder": "embeddinggemma",
+    "operation": "cosine_similarity_or_registered_metric",
+    "output": "ordered_candidate_scores",
+    "tie_break": "stable_row_id",
+    "does_not": ["create_identity", "create_graph_edge", "grant_authority", "execute_operation"]
+  },
+  "resolution_policy": {
+    "exact_pattern": true,
+    "canonical_lookup": true,
+    "grammar_resolution": true,
+    "graph_traversal": true,
+    "vector_retrieval": "optional",
+    "model_inference": "optional",
+    "vector_unavailable": "deterministic_fallback",
+    "unresolved_binding": "knowledge_gap"
+  },
+  "phase_usage": {
+    "Pop": "observe_context",
+    "Wo": "bind_intent_mode_constraints",
+    "Yax": "retrieve_score_and_rank_candidates",
+    "Sek": "resolve_ranked_candidates_through_khanary_and_gml",
+    "Ch'en": "verify_relevance_provenance_compatibility",
+    "Xul": "emit_or_commit_only_when_authorized"
+  },
+  "invariants": [
+    "vector_is_not_identity",
+    "similarity_is_not_truth",
+    "ranking_is_not_authorization",
+    "embedding_is_not_graph_edge",
+    "retrieval_is_not_learning",
+    "candidate_is_not_executable_operation"
+  ]
+}

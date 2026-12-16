@@ -1,0 +1,11 @@
+{
+  "id": "schema://vector/storage/1",
+  "dimensions": 256,
+  "lanes": ["pattern", "category", "template"],
+  "reference": { "precision": "float32", "status": "REQUIRED" },
+  "compact": { "precision": "int8", "status": "UNVERIFIED", "calibration": "REQUIRED" },
+  "corpus": { "shared": true, "immutable": true, "physical_copies": 1 },
+  "authority": { "topology": false, "semantic": false },
+  "operations": ["encode", "normalize", "search", "match", "rank", "resolve", "stage", "verify", "commit"],
+  "learning": { "policy": "verified_delta", "receipt_required": true }
+}
