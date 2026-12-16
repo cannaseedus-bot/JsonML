@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GML_PATH = ROOT / "gml" / "sab-v1.gml"
-RELATIONAL_OPS_PATH = ROOT / "gml" / "core" / "relational-ops.v1.1.json"
+RELATIONAL_OPS_PATH = ROOT / "gml" / "core" / "relational-ops.v2.json"
 EXPECTED_FOLDS = [("Pop", 0.0), ("Wo", 1/3), ("Yax", 2/3), ("Sek", 1.0), ("Chen", 4/3), ("Xul", 5/3)]
 EXPECTED_TRANSITIONS = [("Pop", "Wo"), ("Wo", "Yax"), ("Yax", "Sek"), ("Sek", "Chen"), ("Chen", "Xul"), ("Xul", "Pop")]
 EXPECTED_TAGS = {name: "@" + name for name, _ in EXPECTED_FOLDS}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "gml"
 system = json.loads((ROOT / "core" / "system-message.v1.json").read_text(encoding="utf-8"))
-relational = json.loads((ROOT / "core" / "relational-ops.v1.1.json").read_text(encoding="utf-8"))
+relational = json.loads((ROOT / "core" / "relational-ops.v2.json").read_text(encoding="utf-8"))
 gml = (ROOT / "ccc4-tensor.gml").read_text(encoding="utf-8")
 phase = (ROOT / "core" / "phase-cycle.gml").read_text(encoding="utf-8")
 
