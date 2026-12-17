@@ -68,3 +68,8 @@
 {"id":"graph.xyz.topic_node","input":"ARE YOU HUNGRY","expect_mutation":{"relation":"topic_at","count":1},"note":"Y axis writes a topic node in the graph"}
 {"id":"graph.xyz.that_edge","input":"YES","context":{"last_response":"ARE YOU HUNGRY","topic":"food"},"expect_output":["Then let's eat."],"note":"Z axis reads follows edge in the graph"}
 {"id":"graph.dag.join","input":"WHAT DID I SAY ABOUT FOOD","expect_output":["MY NAME IS alice"],"note":"@select join over follows + topic_at in the same store"}
+{"id":"embed.gemma2.deterministic","input":"<embed> {input:\"hello\", model:\"gemma2\"}","expect_type":"Vector","expect_deterministic":true,"note":"same input → same vector"}
+{"id":"embed.similarity","input":"SIMILARITY cat dog","expect_output":"0.42","note":"cosine over embedded vectors"}
+{"id":"model.llm.seeded","input":"EXPLAIN recursion","context":{"seed":42},"expect_output":["Explanation: ..."],"expect_deterministic":true,"note":"seeded → replayable"}
+{"id":"model.llm.unseeded","input":"EXPLAIN recursion","expect_assert":"pass","expect_deterministic":false,"note":"unseeded → must pass llm.assert gate"}
+{"id":"model.llm.assert.fail","input":"EXPLAIN *","context":{"seed":42,"answer":"(malformed)"},"expect_abort":true,"note":"fails schema gate → aborts"}

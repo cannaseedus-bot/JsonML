@@ -127,3 +127,20 @@ control flow. Semantic pressure is diagnostic history, never a branch value.
 the graph: terms/classes are nodes, triples are edges, and traversal uses
 `@select`/`@uniq`.
 
+## 19. Model replay tags (`<embed>`, `<model>`)
+
+`<embed> {input, model}` produces a `Vector` through the `gemma2` embedding
+domain. It is deterministic and replayable for the same input, so no gate is
+required; the vector may feed `graph.cosine`, edge weights, or explicit
+scoring inputs.
+
+`<model> {input, model, seed?}` produces a string through the `llm` domain.
+With a seed it is replayable; without a seed it is non-deterministic and must
+pass an `@assert` gate before emission. A model completion is a claim, not an
+implicit fact.
+
+Both tags are domain-declared tools, not new implicit node authorities. A
+`Vector` consumed by a string operation, or a model string consumed by
+`graph.cosine`, is a spec error. The fixture's `expect_deterministic` field
+records this boundary for replay validation.
+
