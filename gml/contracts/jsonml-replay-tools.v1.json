@@ -1,0 +1,39 @@
+{
+  "schema": "jsonml-replay-tools.v1",
+  "version": "1.0.0",
+  "authority": "config",
+  "domains": [
+    {
+      "id": "gemma2",
+      "tools": ["<embed>"],
+      "kind": "embedding_replay",
+      "deterministic": true,
+      "out": "Vector"
+    },
+    {
+      "id": "llm",
+      "tools": ["<model>"],
+      "kind": "llm_replay",
+      "deterministic": false,
+      "out": "string",
+      "gate": "@assert"
+    }
+  ],
+  "routes": {
+    "<embed>": "tool://gemma2/embed",
+    "<model>": "tool://llm/model"
+  },
+  "typing": {
+    "<embed>": {
+      "input": "node",
+      "output": "Vector",
+      "replay": "deterministic"
+    },
+    "<model>": {
+      "input": "node",
+      "output": "string",
+      "replay": "seeded_only",
+      "gate": "@assert"
+    }
+  }
+}

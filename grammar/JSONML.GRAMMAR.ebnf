@@ -14,7 +14,7 @@ node_seq    = node | "[" [ node { "," node } ] "]" ;
 node        = text | star | set | get | srai | if | filter | map | reduce
             | accumulate | for | is_a | not_is_a | delete_triple
             | delete_select | select | uniq | invoke | ast | component
-            | token | assert | as_is ;
+            | token | assert | as_is | embed | model_tag ;
 text        = { "@text" ":" STRING } ;
 star        = { "@star" ":" NUMBER } ;
 set         = { "@set" ":" "{" var "," value "}" } ;
@@ -65,9 +65,11 @@ uniq            = { "@uniq" ":" pattern_or_join } ;
 
 invoke      = { "@invoke" ":" "{" "tool" ":" ROUTE "," "args" ":" object "}" } ;
 score_call  = { "@invoke" ":" "{" "tool" ":" "graph.score" "," "args" ":" object "}" } ;
+embed       = { "<embed>" ":" "{" "input" ":" node "," "model" ":" STRING [ "," "cache" ":" BOOL ] "}" } ;
+model_tag   = { "<model>" ":" "{" "input" ":" node "," "model" ":" STRING [ "," "seed" ":" NUMBER ] [ "," "schema" ":" STRING ] "}" } ;
 ast         = { "@ast" ":" object } ;
 route       = { "@route" ":" "{" "id" ":" ROUTE "," "kind" ":" STRING "," "sig" ":" "{" "in" ":" TYPE "," "out" ":" TYPE "}" "}" } ;
-domain      = { "@domain" ":" "{" "id" ":" STRING [ "," "tools" ":" "[" STRING { "," STRING } "]" ] [ "," "predicates" ":" "[" STRING { "," STRING } "]" ] [ "," "allow" ":" "[" STRING { "," STRING } "]" ] [ "," "host" ":" STRING "," "sitemap" ":" STRING ] "}" } ;
+domain      = { "@domain" ":" "{" "id" ":" STRING [ "," "tools" ":" "[" STRING { "," STRING } "]" ] [ "," "kind" ":" STRING ] [ "," "deterministic" ":" BOOL ] [ "," "out" ":" TYPE ] [ "," "gate" ":" STRING ] [ "," "predicates" ":" "[" STRING { "," STRING } "]" ] [ "," "allow" ":" "[" STRING { "," STRING } "]" ] [ "," "host" ":" STRING "," "sitemap" ":" STRING ] "}" } ;
 term        = { "@term" ":" "{" "name" ":" STRING [ "," "is_a" ":" STRING ] "}" } ;
 class       = { "@class" ":" "{" "name" ":" STRING [ "," "subclass_of" ":" STRING ] [ "," "subtypes" ":" "[" STRING { "," STRING } "]" ] "}" } ;
 
@@ -87,7 +89,7 @@ UNARY_OP    = "upper" | "lower" | "trim" | "title" | "capitalize"
             | "as_is" ;
 BINARY_OP   = "add" | "mul" | "min:num" | "min:lex" | "max:num" | "max:lex" | "concat:" STRING ;
 ROUTE       = "tool://" path | "gas://" path ;
-TYPE        = "string" | "number" | "bool" | "Term[]" | "Bool" | "MutateResult"
+TYPE        = "string" | "number" | "bool" | "Vector" | "Term[]" | "Bool" | "MutateResult"
             | "Ast" | "Component" | "object" | "Path[]" | "number" ;
 object      = "{" [ STRING ":" value { "," STRING ":" value } ] "}" ;
 path        = segment { "/" segment } ;
