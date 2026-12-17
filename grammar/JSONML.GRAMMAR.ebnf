@@ -1,0 +1,94 @@
+program     = { line } ;
+line        = category | domain | route | term | class | triple | blank ;
+
+category    = { "@category" ":" "{" [ pattern "," ] [ that "," ] [ topic "," ] template "}" } ;
+pattern     = { "@pattern" ":" STRING } ;
+that        = { "@that" ":" STRING } ;
+topic       = { "@topic" ":" STRING } ;
+template    = { "@template" ":" node_seq } ;
+axis_x      = pattern ;
+axis_y      = topic ;
+axis_z      = that ;
+
+node_seq    = node | "[" [ node { "," node } ] "]" ;
+node        = text | star | set | get | srai | if | filter | map | reduce
+            | accumulate | for | is_a | not_is_a | delete_triple
+            | delete_select | select | uniq | invoke | ast | component
+            | token | assert | as_is ;
+text        = { "@text" ":" STRING } ;
+star        = { "@star" ":" NUMBER } ;
+set         = { "@set" ":" "{" var "," value "}" } ;
+get         = { "@get" ":" "{" var "}" } ;
+var         = { "var" ":" STRING } ;
+value       = { "value" ":" node } ;
+srai        = { "@srai" ":" node_seq } ;
+
+if          = if_single | if_multi ;
+if_single   = { "@if" ":" cond "," "@then" ":" node_seq [ "," "@else" ":" node_seq ] } ;
+if_multi    = { "@if" ":" "[" branch { "," branch } "]" [ "," "@else" ":" node_seq ] } ;
+branch      = { cond "," "@then" ":" node_seq } ;
+cond        = comparison | presence | existential ;
+comparison  = { "var" ":" STRING "," "op" ":" CMPOP "," "value" ":" LITERAL } ;
+presence    = { "var" ":" STRING "," "op" ":" ( "exists" | "not_exists" ) } ;
+existential = { "@uniq" ":" pattern_or_join } ;
+
+filter      = { "@filter" ":" "{" input "," ops "}" } ;
+map         = { "@map" ":" "{" input "," ops "}" } ;
+input       = { "input" ":" node } ;
+ops         = { "ops" ":" "[" [ UNARY_OP { "," UNARY_OP } ] "]" } ;
+reduce      = { "@reduce" ":" "{" input "," op "," init "}" } ;
+accumulate  = { "@accumulate" ":" "{" input "," op "," init "}" } ;
+op          = { "op" ":" BINARY_OP } ;
+init        = { "init" ":" LITERAL } ;
+for         = { "@for" ":" "{" var "," in "," do "}" } ;
+in          = { "in" ":" node } ;
+do          = { "do" ":" node_seq } ;
+
+triple      = is_a | not_is_a | delete_triple | delete_select | subclass_of | lives_in ;
+is_a        = { "@is_a" ":" term_pair } ;
+not_is_a    = { "@not_is_a" ":" term_pair } ;
+subclass_of = { "@subclass_of" ":" term_pair } ;
+lives_in    = { "@lives_in" ":" term_pair } ;
+term_pair   = { "{" subj "," obj [ "," "weight" ":" NUMBER ] "}" } ;
+subj        = { "subject" ":" STRING } ;
+obj         = { "object" ":" STRING } ;
+delete_triple = { "@delete_triple" ":" "{" "subject" ":" STRING "," "pred" ":" STRING "," "object" ":" STRING "}" } ;
+delete_select = { "@delete_select" ":" pattern_or_join } ;
+
+conversation_edge = { "@follows" ":" term_pair } | { "@responds_to" ":" term_pair } | { "@topic_at" ":" term_pair } ;
+pattern_or_join = pattern_single | pattern_join ;
+pattern_single  = { "@is_a" ":" bind_pair } ;
+pattern_join    = "[" pattern_single { "," pattern_single } "]" ;
+bind_pair       = { "{" "subject" ":" BIND "," "object" ":" BIND "}" } ;
+select          = { "@select" ":" "{" pattern_or_join "," "return" ":" BIND "}" } ;
+uniq            = { "@uniq" ":" pattern_or_join } ;
+
+invoke      = { "@invoke" ":" "{" "tool" ":" ROUTE "," "args" ":" object "}" } ;
+score_call  = { "@invoke" ":" "{" "tool" ":" "graph.score" "," "args" ":" object "}" } ;
+ast         = { "@ast" ":" object } ;
+route       = { "@route" ":" "{" "id" ":" ROUTE "," "kind" ":" STRING "," "sig" ":" "{" "in" ":" TYPE "," "out" ":" TYPE "}" "}" } ;
+domain      = { "@domain" ":" "{" "id" ":" STRING [ "," "tools" ":" "[" STRING { "," STRING } "]" ] [ "," "predicates" ":" "[" STRING { "," STRING } "]" ] [ "," "allow" ":" "[" STRING { "," STRING } "]" ] [ "," "host" ":" STRING "," "sitemap" ":" STRING ] "}" } ;
+term        = { "@term" ":" "{" "name" ":" STRING [ "," "is_a" ":" STRING ] "}" } ;
+class       = { "@class" ":" "{" "name" ":" STRING [ "," "subclass_of" ":" STRING ] [ "," "subtypes" ":" "[" STRING { "," STRING } "]" ] "}" } ;
+
+component   = { "@component" ":" "{" "name" ":" STRING [ "," "props" ":" object ] [ "," "children" ":" node_seq ] [ "," "as_is" ":" BOOL ] "}" } ;
+token       = { "@token" ":" STRING } ;
+assert      = { "@assert" ":" node } ;
+
+STRING      = '"' { any_char_except_quote } '"' ;
+NUMBER      = digit { digit } [ "." digit { digit } ] ;
+BOOL        = "true" | "false" ;
+BIND        = "?" LETTER { LETTER | digit } ;
+CMPOP       = "==" | "!=" | ">" | ">=" | "<" | "<=" ;
+LITERAL     = STRING | NUMBER | BOOL ;
+UNARY_OP    = "upper" | "lower" | "trim" | "title" | "capitalize"
+            | "reverse" | "replace:" STRING ":" STRING | "concat:" STRING
+            | "default:" STRING | "length" | "split:" STRING | "join:" STRING
+            | "as_is" ;
+BINARY_OP   = "add" | "mul" | "min:num" | "min:lex" | "max:num" | "max:lex" | "concat:" STRING ;
+ROUTE       = "tool://" path | "gas://" path ;
+TYPE        = "string" | "number" | "bool" | "Term[]" | "Bool" | "MutateResult"
+            | "Ast" | "Component" | "object" | "Path[]" | "number" ;
+object      = "{" [ STRING ":" value { "," STRING ":" value } ] "}" ;
+path        = segment { "/" segment } ;
+segment     = LETTER { LETTER | digit | "_" | "-" } ;

@@ -1,0 +1,70 @@
+{"id":"session.name","input":"MY NAME IS alice","expect_output":["OK, nice to meet you, ","Alice"]}
+{"id":"session.name.read","input":"WHAT IS MY NAME","expect_output":["Your name is ","Alice"]}
+{"id":"session.score.pass","input":"CHECK SCORE","context":{"score":"75"},"expect_output":["PASS"]}
+{"id":"session.score.a","input":"CHECK SCORE","context":{"score":"95"},"expect_output":["A"]}
+{"id":"session.score.fail","input":"CHECK SCORE","context":{"score":"40"},"expect_output":["FAIL"]}
+{"id":"rel.is_a.true","input":"IS CAT AN ANIMAL","expect_output":["Yes, that's an animal."]}
+{"id":"rel.is_a.false","input":"IS PLANT AN ANIMAL","expect_output":["I don't know if that's an animal."]}
+{"id":"rel.select.enumerate","input":"WHAT ANIMALS DO YOU KNOW","expect_output":["cat","dog","bird"]}
+{"id":"rel.select.aggregate","input":"ANIMAL REPORT","expect_output":["Animals: Cat, Dog, Bird — total letters: 10"]}
+{"id":"rel.join.same_relation","input":"WHAT PETS ARE ANIMALS","expect_output":["cat","dog"]}
+{"id":"rel.join.cross_relation","input":"WHAT ANIMALS LIVE IN house","expect_output":["cat","dog"]}
+{"id":"rel.join.cross_relation.empty","input":"WHAT ANIMALS LIVE IN water","expect_output":[]}
+{"id":"rel.uniq.join.true","input":"IS CAT AN ANIMAL WITH A HOME","expect_output":["Yes."]}
+{"id":"rel.uniq.join.false","input":"IS FISH AN ANIMAL WITH A HOME","expect_output":["No."]}
+{"id":"rel.assert.join.pass","input":"IS CAT AN ANIMAL AND A PET","expect_output":["Confirmed: ","cat"]}
+{"id":"rel.assert.join.abort","input":"IS FISH AN ANIMAL AND A PET","expect_abort":true}
+{"id":"rel.mutate.assert.new","input":"FISH IS A ANIMAL","expect_output":["OK, I'll remember that."],"expect_mutation":{"relation":"is_a","count":1}}
+{"id":"rel.mutate.assert.repeat","input":"FISH IS A ANIMAL","after":"FISH IS A ANIMAL","expect_output":["I already knew that."],"expect_mutation":{"relation":"is_a","count":0}}
+{"id":"rel.mutate.assert.orphan","input":"DRAGON IS A ANIMAL","expect_abort":true}
+{"id":"rel.mutate.delete.new","input":"FORGET CAT IS A ANIMAL","expect_output":["Done."],"expect_mutation":{"relation":"is_a","count":1}}
+{"id":"rel.mutate.delete.repeat","input":"FORGET CAT IS A ANIMAL","after":"FORGET CAT IS A ANIMAL","expect_abort":true}
+{"id":"rel.mutate.delete.absent","input":"FORGET FISH IS A ANIMAL","expect_abort":true}
+{"id":"rel.mutate.not_is_a.new","input":"CAT IS NOT A ANIMAL","expect_output":["OK, I've forgotten that."],"expect_mutation":{"relation":"is_a","count":1}}
+{"id":"rel.mutate.not_is_a.repeat","input":"CAT IS NOT A ANIMAL","after":"CAT IS NOT A ANIMAL","expect_abort":true}
+{"id":"rel.mutate.bulk.new","input":"FORGET ALL ANIMALS","expect_output":["Done."],"expect_mutation":{"relation":"is_a","count":3}}
+{"id":"rel.mutate.bulk.repeat","input":"FORGET ALL ANIMALS","after":"FORGET ALL ANIMALS","expect_abort":true}
+{"id":"rel.derive.has_type.true","input":"IS CAT A LIVING THING","expect_output":["Yes."]}
+{"id":"rel.derive.has_type.plant","input":"IS PLANT A LIVING THING","expect_output":["Yes."]}
+{"id":"rel.derive.has_type.direct","input":"IS CAT A PET","expect_output":["Yes."]}
+{"id":"rel.derive.has_type.unknown","input":"IS DRAGON A ANIMAL","expect_output":["No."]}
+{"id":"rel.mutate.class_vs_instance","input":"CAT IS A DOG","expect_abort":true}
+{"id":"rel.mutate.subclass.delete","input":"FORGET ANIMAL IS A LIVING THING","expect_mutation":{"relation":"subclass_of","count":1}}
+{"id":"rel.derive.after_subclass_delete.cat","input":"IS CAT A LIVING THING","after":"FORGET ANIMAL IS A LIVING THING","expect_output":["No."]}
+{"id":"rel.derive.after_subclass_delete.plant","input":"IS PLANT A LIVING THING","after":"FORGET ANIMAL IS A LIVING THING","expect_output":["Yes."]}
+{"id":"op.as_is.identity","input":"@filter {input:\"hello\", ops:[\"as_is\"]}","expect_output":"hello"}
+{"id":"op.as_is.chain.before","input":"@filter {input:\"hello\", ops:[\"as_is\",\"title\"]}","expect_output":"Hello"}
+{"id":"op.as_is.chain.after","input":"@filter {input:\"hello\", ops:[\"title\",\"as_is\"]}","expect_output":"Hello"}
+{"id":"op.as_is.whitespace","input":"@filter {input:\"  hi  \", ops:[\"as_is\"]}","expect_output":"  hi  "}
+{"id":"op.as_is.map","input":"@map {input:[\"a\",\"b\"], ops:[\"as_is\"]}","expect_output":["a","b"]}
+{"id":"op.as_is.map.chain","input":"@map {input:[\"a b\",\"c d\"], ops:[\"as_is\",\"length\"]}","expect_output":[3,3]}
+{"id":"op.as_is.not_predicate","input":"@uniq {@as_is:{subject:\"cat\",object:\"cat\"}}","expect_spec_error":true}
+{"id":"ui.as_is.component","input":"@component {name:\"Dashboard\", as_is:true, children:[]}","expect_component":{"name":"Dashboard","as_is":true,"post_processing":false}}
+{"id":"ui.as_is.component.nested","input":"@component {name:\"Dashboard\", as_is:true, children:[{\"@component\":{\"name\":\"Panel\",\"as_is\":false,\"children\":[]}}]}","expect_component":{"name":"Dashboard","as_is":true,"children":[{"name":"Panel","as_is":false}]}}
+{"id":"ui.as_is.assert.pass","input":"@assert {@component {name:\"Dashboard\", as_is:true, children:[]}}","expect_assert":"pass"}
+{"id":"ui.as_is.assert.fail","input":"@assert {@component {name:\"Dashboard\", as_is:true, children:[{\"@component\":{\"name\":\"Unknown\",\"as_is\":false,\"children\":[]}}]}","expect_assert":"fail"}
+{"id":"math.arith.evaluate","input":"HAS 24 SELLS 9 BUYS 5","expect_output":["Result: 20"],"context":{"unit":"apples"}}
+{"id":"math.arith.invalid","input":"HAS -5 SELLS 3 BUYS 0","expect_abort":true,"note":"negative apples violates math.assert"}
+{"id":"math.calc.derivative","input":"DERIVATIVE OF 3x^2 + 2x AT X = 4","expect_output":["Derivative at x = 26"]}
+{"id":"math.algebra.solve","input":"SOLVE FOR x: 2x + 5 = 13","expect_output":["x = 4"]}
+{"id":"graph.dag.what_doing","input":"WHAT IS alice DOING","expect_output":["falling"]}
+{"id":"graph.dag.where","input":"WHERE IS alice","expect_output":["rabbit_hole"]}
+{"id":"graph.dag.refine","input":"REFINE A,B,C UNTIL 3","expect_output":["A","B","C"]}
+{"id":"manifold.resolve.unambiguous","input":"GO TO THE house","expect_output":["Resolved: house"],"note":"one candidate → entropy 0"}
+{"id":"manifold.resolve.ambiguous","input":"GO TO THE bank","expect_output":["Ambiguous — which bank: ","Bank_Financial, Bank_River"],"note":"two candidates → entropy > 0.3 → clarify"}
+{"id":"xyz.x.only","input":"ARE YOU HUNGRY","expect_output":["Are you hungry?"],"note":"X pinned, Y/Z wildcard"}
+{"id":"xyz.y.set","input":"ARE YOU HUNGRY","expect_mutation":{"relation":"topic","count":1},"note":"sets Y=food"}
+{"id":"xyz.z.match","input":"YES","context":{"last_response":"ARE YOU HUNGRY","topic":"food"},"expect_output":["Then let's eat."],"note":"Z pinned by @that, Y pinned by @topic"}
+{"id":"xyz.z.wildcard","input":"YES","context":{"last_response":"ARE YOU TIRED"},"expect_output":["Then go to sleep."],"note":"different Z, same X"}
+{"id":"xyz.axis_not_component","input":"@component {name:\"Dashboard\", @topic:\"Dashboard\", children:[]}","expect_spec_error":true,"note":"component name in axis position"}
+{"id":"dag.follows.record","input":"MY NAME IS alice","expect_mutation":{"relation":"follows","count":1},"note":"turn recorded in Chat DAG"}
+{"id":"dag.select.history","input":"WHAT DID I SAY","context":{"turn":3},"expect_output":["MY NAME IS alice"],"note":"@select over conversation triples"}
+{"id":"dag.accumulate.history","input":"CONVERSATION REPORT","expect_output":["3 turns"],"note":"@accumulate over DAG buffer"}
+{"id":"dag.persists_across_phase","input":"ARE YOU HUNGRY","after":"MY NAME IS alice","expect_output":["Are you hungry?"],"note":"phase change keeps DAG edges"}
+{"id":"score.tiebreak.explicit","input":"CHECK SCORE","context":{"score":"75"},"expect_output":["PASS"],"note":"lexical tie-break, no implicit score"}
+{"id":"score.implicit_rejected","input":"@if {var:\"pattern\", op:\">=\", value:\"0.8\"}","expect_spec_error":true,"note":"axis given a score value"}
+{"id":"score.invoke.allowed","input":"RESOLVE bank","context":{"candidates":["bank_river","bank_financial"]},"expect_output":["bank_river"],"note":"@invoke graph.score informs @if, axis unchanged"}
+{"id":"graph.xyz.one_store","input":"IS CAT A LIVING THING","expect_output":["Yes."],"note":"XYZ axes index the same graph as is_a"}
+{"id":"graph.xyz.topic_node","input":"ARE YOU HUNGRY","expect_mutation":{"relation":"topic_at","count":1},"note":"Y axis writes a topic node in the graph"}
+{"id":"graph.xyz.that_edge","input":"YES","context":{"last_response":"ARE YOU HUNGRY","topic":"food"},"expect_output":["Then let's eat."],"note":"Z axis reads follows edge in the graph"}
+{"id":"graph.dag.join","input":"WHAT DID I SAY ABOUT FOOD","expect_output":["MY NAME IS alice"],"note":"@select join over follows + topic_at in the same store"}
